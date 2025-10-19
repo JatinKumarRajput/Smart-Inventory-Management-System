@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Smart Inventory Management Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+</head>
+<body>
+    <!-- Login Section -->
+    <div id="login-section" style="padding: 20px;">
+        <h2>Login</h2>
+        <form id="login-form">
+            <input type="text" id="username" placeholder="Username" required/>
+            <input type="password" id="password" placeholder="Password" required/>
+            <button type="submit">Login</button>
+        </form>
+        <p id="login-error" style="color:red; display:none;"></p>
+    </div>
+
+    <!-- Main App Content -->
+
+    <main style="display:none;">
+        <header>
+            <h1>Smart Inventory Management System</h1>
+            <div id="alert-bell" title="Alerts">
+                &#128276; <span id="alert-count" class="alert-badge">0</span>
+            </div>
+        </header>
+        <nav>
+            <button onclick="showSection('dashboard')">Dashboard</button>
+            <button onclick="showSection('products')">Products</button>
+            <button onclick="showSection('suppliers')">Suppliers</button>
+            <button onclick="showSection('inventory')">Inventory</button>
+            <button onclick="showSection('transactions')">Transactions</button>
+            <button onclick="showSection('alerts')">Alerts</button>
+        </nav>
+
+        <section id="dashboard" style="display: block;">
+            <h2>Dashboard Summary</h2>
+            <div class="card-container">
+                <div class="card">
+                    <h3>Total Products</h3>
+                    <p id="total-products">0</p>
+                </div>
+                <div class="card">
+                    <h3>Total Suppliers</h3>
+                    <p id="total-suppliers">0</p>
+                </div>
+                <div class="card">
+                    <h3>Low Stock Count</h3>
+                    <p id="low-stock-count">0</p>
+                </div>
+                <div class="card">
+                    <h3>Active Alerts</h3>
+                    <p id="active-alerts">0</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="products" style="display: none;">
+            <h2>Products</h2>
+            <form id="add-product-form" class="admin-only">
+                <input type="text" name="product_name" placeholder="Product Name" required />
+                <input type="number" step="0.01" name="price" placeholder="Price" required />
+                <input type="text" name="category" placeholder="Category" required />
+                <button type="submit">Add Product</button>
+            </form>
+            <input type="text" id="product-search" placeholder="Search Products..." oninput="filterTable('products-table', this.value)" />
+            <table id="products-table"></table>
+        </section>
+
+        <section id="suppliers" style="display: none;">
+            <h2>Suppliers</h2>
+            <form id="add-supplier-form" class="admin-only">
+                <input type="text" name="supplier_name" placeholder="Supplier Name" required />
+                <input type="email" name="contact_email" placeholder="Contact Email" required />
+                <input type="text" name="phone" placeholder="Phone" required />
+                <button type="submit">Add Supplier</button>
+            </form>
+            <table id="suppliers-table"></table>
+        </section>
+
+        <section id="inventory" style="display: none;">
+            <h2>Inventory</h2>
+            <form id="add-inventory-form" class="admin-only">
+                <input type="number" name="product_id" placeholder="Product ID" required />
+                <input type="number" name="quantity" placeholder="Quantity" required />
+                <input type="number" name="supplier_id" placeholder="Supplier ID" required />
+                <button type="submit">Add Inventory</button>
+            </form>
+            <table id="inventory-table"></table>
+        </section>
+
+        <section id="transactions" style="display: none;">
+            <h2>Transactions</h2>
+            <form id="add-transaction-form">
+                <input type="number" name="product_id" placeholder="Product ID" required />
+                <select name="type" required>
+                    <option value="" disabled selected>Type</option>
+                    <option value="sale">Sale</option>
+                    <option value="purchase">Purchase</option>
+                </select>
+                <input type="number" name="quantity" placeholder="Quantity" required />
+                <button type="submit">Add Transaction</button>
+            </form>
+            <table id="transactions-table"></table>
+        </section>
+
+        <section id="alerts" style="display: none;">
+            <h2>Alerts</h2>
+            <table id="alerts-table"></table>
+        </section>
+    </main>
+</body>
+</html>
+
+
